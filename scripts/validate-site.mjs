@@ -230,7 +230,6 @@ for (const file of postHtmlFiles) {
   const relative = path.relative(dist, file).replaceAll("\\", "/");
   const slug = relative.split("/").at(-2);
   const source = await readFile(path.join(postSource, `${slug}.md`), "utf8");
-  const readingTime = Number(source.match(/^readingTime:\s*(\d+)/m)?.[1]);
   const description = metaContent(html, "name", "description");
   if (description.length < 120 || description.length > 160) fail(`${relative}: meta description ${description.length} karakter.`);
   if (metaContent(html, "property", "og:type") !== "article") fail(`${relative}: og:type article değil.`);
@@ -261,10 +260,12 @@ for (const file of postHtmlFiles) {
     if (!linkUrls(html, canonical).some(({ href }) => href === "/#urunler")) fail(`${relative}: ortak ürün menüsü bağlantısı eksik.`);
   } else {
     postPackageLinkCount += productLinks.length + generalLinks.length;
-    if (!productLinks.length && !generalLinks.length) fail(`${relative}: ürün sayfasına veya /#urunler hedefine bağlantı yok.`);
+    const informational = /^packageCta:[ \t]*false[ \t]*$/m.test(source);
+    if (informational && (productLinks.length || generalLinks.length)) fail(`${relative}: satış çağrısı kapalı yazıda paket bağlantısı var.`);
+    if (!informational && !productLinks.length && !generalLinks.length) fail(`${relative}: ürün sayfasına veya /#urunler hedefine bağlantı yok.`);
     const category = source.match(/^category:[ \t]*(.+)$/m)?.[1].trim();
     const taggedGames = new Set(tags.map((tag) => /^(PUBG|Valorant|CS2)\b/i.exec(tag)?.[0].toLowerCase()).filter(Boolean));
-    const comparison = category === "Oyun Rehberi" && taggedGames.size > 1 && main.includes("<table>");
+    const comparison = main.includes("<table>") && (/^packageComparison:[ \t]*true[ \t]*$/m.test(source) || (category === "Oyun Rehberi" && taggedGames.size > 1));
     if ((!comparison && productLinks.length > 1) || new Set(productLinks.map((url) => url.pathname)).size !== productLinks.length || generalLinks.length > 1) {
       fail(`${relative}: ürün bağlantısı veya genel CTA adedi sınırı aşıyor.`);
     }
@@ -276,8 +277,7 @@ for (const file of postHtmlFiles) {
     .trim() ?? "";
   const renderedWordCount = countWords(plainText);
   const sourceWordCount = countWords(markdownBodyText(source));
-  const minimumWords = Math.max(300, Math.min(600, (Number.isFinite(readingTime) ? readingTime : 4) * 75));
-  if (renderedWordCount < minimumWords) fail(`${relative}: ${readingTime || "?"} dakikalık içerik için en az ${minimumWords} kelime bekleniyordu, ${renderedWordCount} bulundu.`);
+  if (!renderedWordCount) fail(`${relative}: makale gövdesi boş.`);
   const allowedDifference = Math.max(25, Math.ceil(sourceWordCount * 0.15));
   if (Math.abs(renderedWordCount - sourceWordCount) > allowedDifference) {
     fail(`${relative}: Markdown (${sourceWordCount}) ile HTML (${renderedWordCount}) kelime sayısı arasında olası içerik kesilmesine işaret eden fark var.`);

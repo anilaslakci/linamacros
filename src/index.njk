@@ -72,6 +72,14 @@ permalink: /
             <h2>Oyununu Seç. Paketini Belirle.</h2>
             <p>Her oyun için ayrı hazırlanmış paketlerden sana uygun olanı seç.</p>
           </div>
+          {% set availableProducts = products | activeProducts %}
+          {% if availableProducts.length %}
+          <nav class="product-picker" aria-label="Oyuna göre paket seç">
+            {% for product in availableProducts %}
+            <a href="#{{ product.id | escape }}">{{ product.cardLabel | escape }}</a>
+            {% endfor %}
+          </nav>
+          {% endif %}
           {% if site.campaign | campaignActive %}
           <aside class="products-campaign reveal" data-campaign data-campaign-start="{{ site.campaign.startDate }}" data-campaign-end="{{ site.campaign.endDate }}" aria-labelledby="products-campaign-title">
             <div class="products-campaign-copy">
@@ -83,7 +91,7 @@ permalink: /
           </aside>
           {% endif %}
           <div class="product-grid">
-            {% for product in products | activeProducts %}
+            {% for product in availableProducts %}
             <article class="product-card reveal" id="{{ product.id | escape }}">
               <div class="product-top"><span>●●● {{ product.cardLabel | escape }}</span>{% if product.regularPrice and (product | discountPercent) > 0 %}<em>%{{ product | discountPercent }} İndirim</em>{% endif %}</div>
               {% if site.campaign | campaignActive %}<span class="product-campaign-tag" data-campaign data-campaign-start="{{ site.campaign.startDate }}" data-campaign-end="{{ site.campaign.endDate }}">🎁 3 Al 2 Öde</span>{% endif %}

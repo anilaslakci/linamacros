@@ -22,9 +22,11 @@ export default function (eleventyConfig) {
   }).format(new Date(value)));
 
   eleventyConfig.addFilter("htmlDate", (value) => new Date(value).toISOString().slice(0, 10));
-  eleventyConfig.addFilter("relatedPosts", (posts, currentUrl) => posts
-    .filter((item) => item.url !== currentUrl)
-    .slice(0, 3));
+  eleventyConfig.addFilter("relatedPosts", (posts, currentUrl) => {
+    const others = posts.filter((item) => item.url !== currentUrl);
+    const linked = others.filter((item) => item.data.relatedFrom?.includes(currentUrl));
+    return [...new Set([...linked, ...others])].slice(0, 3);
+  });
   eleventyConfig.addFilter("activeFaqs", (faqs = []) => faqs
     .filter((faq) => faq?.active === true && String(faq.question ?? "").trim() && String(faq.answer ?? "").trim())
     .sort((a, b) => Number(a.order ?? 0) - Number(b.order ?? 0)));

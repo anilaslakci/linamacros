@@ -1,8 +1,8 @@
 ---
-title: "CS2 Hassasiyet Ayarı: DPI, eDPI ve Test Rehberi"
-description: "CS2 hassasiyet ayarınızı DPI ve eDPI hesabıyla karşılaştırın; 180 derece dönüş, mikro düzeltme ve hedef takibi testleriyle tutarlı değeri bulun."
+title: "CS2 Hassasiyet Ayarı: eDPI Nasıl Hesaplanır ve Test Edilir?"
+description: "CS2 eDPI hesabını 400 ve 800 DPI örnekleriyle yapın. Eşit çıkan ayarları aynı mesafede karşılaştırın ve dürbün hassasiyetini ayrı test edin."
 date: 2026-10-14
-updated: 2026-10-14
+updated: 2026-12-07
 category: CS2
 product: cs2-makro-paketi
 readingTime: 8
@@ -13,9 +13,9 @@ tags:
   - CS2 mouse ayarları
 ---
 
-CS2’de hassasiyet seçimi, hızlı dönüş ile hassas mikro düzeltme arasında kişisel bir dengedir. Başka bir oyuncunun ayarını kopyalamak bu dengeyi otomatik olarak kurmaz; çünkü DPI, mousepad alanı, çözünürlük algısı ve kol-bilek kullanımı farklıdır.
+CS2’de eDPI, farenin DPI değeri ile oyun içi sensitivity değerinin çarpımıdır. Örneğin 400 DPI × 2 ve 800 DPI × 1 ayarlarının ikisi de 800 eDPI verir. İki ayarı karşılaştırırken önce aynı fiziksel mouse mesafesinde ne kadar döndüğünüzü ölçün. Bir fark varsa fiziksel DPI kademesini ve etkin profili kontrol edin.
 
-Kendi ayarınızı bulmak için ölçülebilir üç teste ve birkaç gün süren sabit bir deneme dönemine ihtiyacınız vardır.
+CS2’de hassasiyet seçimi, hızlı dönüş ile hassas mikro düzeltme arasında kişisel bir dengedir. Başka bir oyuncunun ayarını kopyalamak bu dengeyi otomatik olarak kurmaz; çünkü DPI, mousepad alanı, çözünürlük algısı ve kol-bilek kullanımı farklıdır.
 
 ## CS2 eDPI nasıl hesaplanır?
 

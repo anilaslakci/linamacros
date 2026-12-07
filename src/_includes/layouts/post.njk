@@ -19,7 +19,7 @@ bodyClass: blog-page
           {{ article.content | safe }}
         </div>
         <aside class="article-aside" aria-label="İlgili bağlantılar">
-          {% if not (tags | isRulesGuide) and not article.hasPackageLink %}
+          {% if not (tags | isRulesGuide) and packageCta != false and not article.hasPackageLink %}
           <div class="aside-card">
             <span class="micro">LINA MACROS</span>
             {% if featuredProduct %}

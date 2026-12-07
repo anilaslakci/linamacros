@@ -3,8 +3,9 @@ title: "Bloody Mouse Makro Satın Alma Rehberi: Uyumluluk ve Kurulum"
 description: Bloody Mouse makro satın almadan önce nelere dikkat edilmeli? MGN
   ve AMC dosyaları, mouse uyumluluğu, Türkçe kurulum ve uygun fiyatlı paketler.
 date: 2026-11-05
-updated: 2026-11-05
+updated: 2026-12-07
 category: Teknik Rehber
+packageComparison: true
 product: ""
 readingTime: 5
 tags:
@@ -57,6 +58,15 @@ Modelinizin uyumluluğundan emin değilseniz satın almadan önce Telegram deste
 ### 1. Oyun uyumluluğu
 
 PUBG Steam için hazırlanmış bir makro paketinin PUBG Mobile PC veya CS2 için uygun olduğunu varsaymamalısınız.
+
+Modelinizi ve yazılımınızı kontrol ettikten sonra oyunu hangi sürümden açtığınıza bakın. Bilgisayarda oynamak tek başına doğru paketi belirlemez.
+
+| Oynadığınız sürüm | İncelenecek paket |
+| --- | --- |
+| Steam kütüphanesindeki PUBG: BATTLEGROUNDS | [PUBG Steam makro paketini inceleyin](/urunler/pubg-steam-makro-paketi/) |
+| Bilgisayarda oynadığınız PUBG MOBILE | [PUBG Mobile (PC) makro paketini inceleyin](/urunler/pubg-mobile-pc-makro-paketi/) |
+
+Hangi sürümü kullandığınızdan veya modelinizin uyumluluğundan emin değilseniz satın almadan önce [Telegram desteğe](https://t.me/LinaMacrosDestekBot) sorun.
 
 Her oyunun silah davranışları, kontrolleri ve hassasiyet ayarları farklıdır.
 

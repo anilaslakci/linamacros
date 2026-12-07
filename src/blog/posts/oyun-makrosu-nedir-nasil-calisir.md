@@ -1,8 +1,8 @@
 ---
-title: "Oyun Makrosu Nedir? Nasıl Çalışır ve Ne İşe Yarar?"
-description: "Oyun makrosunun ne olduğunu, donanım ve yazılım profillerinin nasıl çalıştığını, tek tuş atama ile otomasyon arasındaki farkı ve temel riskleri öğrenin."
+title: "Makro Mouse Nedir? Oyun Makrosu ve Tuş Atama Farkı"
+description: "Makro mouse nedir, normal tuş atamasından nasıl ayrılır? Tek komutla komut dizisinin farkını ve rekabetçi oyunlarda hesap riskini örneklerle öğrenin."
 date: 2026-10-14
-updated: 2026-10-14
+updated: 2026-12-07
 category: Oyun Rehberi
 product: ""
 readingTime: 8
@@ -13,9 +13,7 @@ tags:
   - oyun profili
 ---
 
-Oyun makrosu, bir veya birden fazla girdiyi önceden tanımlanmış sırayla çalıştıran komut dizisidir. En basit örnek, kullanılmayan bir mouse düğmesine tek bir klavye tuşunu atamaktır. Daha ileri otomasyonlar ise bir tuşa basıldığında zamanlamalı olarak birden fazla hareket, tıklama veya tuş girdisi üretebilir.
-
-Bu iki kullanım aynı görünse de rekabetçi oyunların kuralları açısından aralarında önemli farklar olabilir. Bir özelliğin mouse yazılımında bulunması, her oyunda serbest olduğu anlamına gelmez.
+Makro mouse, destekleyen yazılım veya donanım üzerinden bir düğmeye komut dizisi atamanıza izin veren faredir. Oyunda “makro”, tek girdiden birden çok işlemin tetiklenmesi anlamına gelebilir. Bir yan tuşa yalnızca haritayı açma komutu atamak ile aynı basışta birden çok oyun eylemini otomatik yürütmek farklıdır. Rekabetçi oyunlarda izin verilen kullanım, oyunun güncel kurallarına bağlıdır.
 
 ## Makro, tuş atama ve profil arasındaki fark
 
